@@ -39,6 +39,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq \
             blender \
+            xvfb \
+            libegl1 \
+            libgl1 \
+            libglx-mesa0 \
             ffmpeg \
             libcairo2-dev \
             libpango1.0-dev \
@@ -83,7 +87,7 @@ jobs:
       - name: Stage 2 — Remote Blender 3D Cycles & Grease Pencil Plate Generation
         run: |
           python core/governance/zero_cost_guardian.py build_v18/financial_ledger.json V18_STAGE_2_BLENDER_3D
-          blender --background --python v18/blender/render_blender_plates.py -- build_v18/blender_plates
+          xvfb-run -a blender --background --python v18/blender/render_blender_plates.py -- build_v18/blender_plates
           cp -r build_v18/blender_plates/source_blend deliverables_v18/source_blend
 
       - name: Stage 3 — Manim Community Edition Kinetic Title Verification

@@ -138,8 +138,28 @@ def add_area_light(
 
 
 def try_add_grease_pencil_halo(center: tuple[float, float, float], radius: float, color: tuple[float, float, float]) -> bool:
-    """Create a real Blender Grease Pencil 2D stylized ink ring in 3D space."""
+    """Create a real Blender Grease Pencil 2D stylized ink ring in 3D space (Blender 3.x/4.x/5.x)."""
     try:
+        # Blender 4.3+ / 5.0 GPv3 API
+        if hasattr(bpy.data, "grease_pencils_v3"):
+            gp_data = bpy.data.grease_pencils_v3.new("SAN_GP_Halo")
+            gp_obj = bpy.data.objects.new("SAN_GP_Halo", gp_data)
+            bpy.context.collection.objects.link(gp_obj)
+            layer = gp_data.layers.new("InkRing")
+            frame = layer.frames.new(1)
+            n_pts = 48
+            frame.drawing.add_strokes([n_pts])
+            stroke = frame.drawing.strokes[0]
+            for i in range(n_pts):
+                ang = (i / (n_pts - 1)) * math.tau
+                stroke.points[i].position = (
+                    center[0] + math.cos(ang) * radius,
+                    center[1],
+                    center[2] + math.sin(ang) * radius,
+                )
+                stroke.points[i].radius = 0.06
+            return True
+
         gp_data = bpy.data.grease_pencils.new("SAN_GP_Halo")
         gp_obj = bpy.data.objects.new("SAN_GP_Halo", gp_data)
         bpy.context.collection.objects.link(gp_obj)
