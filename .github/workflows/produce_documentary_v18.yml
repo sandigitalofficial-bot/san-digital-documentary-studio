@@ -137,6 +137,7 @@ jobs:
           tar -czf deliverables_v18/V18_Editable_Blender_Sources.tar.gz -C deliverables_v18 source_blend
 
       - name: Upload V18 Deliverables as Workflow Artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: san-documentary-v18-run-${{ github.run_number }}

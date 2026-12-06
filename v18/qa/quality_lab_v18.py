@@ -326,7 +326,11 @@ def main() -> int:
         fin_lines.append(f"| `{e['timestamp_utc']}` | `{e['stage_id']}` | {e['provider']} | `0` | `{e['status']}` |")
     (deliverables_dir / "Financial_Compliance_Report.md").write_text("\n".join(fin_lines), encoding="utf-8")
 
-    print(f"[QualityLabV18] Verdict={'PASS' if passed else 'FAIL'} | LUFS={lufs:.2f} | LumaStd={vis['luma_diversity_std']} | Comp={comp_ok}")
+    failed_checks = [k for k, v in checks.items() if not v]
+    print(f"[QualityLabV18] Verdict={'PASS' if passed else 'FAIL'} | LUFS={lufs:.2f} | TP={tp:.2f} | Black={vis['unintended_black_frames']} | Frozen={vis['frozen_scenes']} | LumaStd={vis['luma_diversity_std']} | Comp={comp_ok}")
+    if failed_checks:
+        print(f"[QualityLabV18] Failed checks: {failed_checks}")
+        print(f"[QualityLabV18] Scene metrics: {json.dumps(vis['scene_metrics'])}")
     return 0 if passed else 2
 
 

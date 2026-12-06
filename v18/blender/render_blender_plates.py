@@ -194,7 +194,7 @@ def build_scene_02_neural_cathedral(out_dir: Path) -> dict:
     t0 = time.time()
     clear_scene()
     setup_render(1920, 1080, samples=22, transparent=False)
-    make_world((0.015, 0.030, 0.065), strength=0.35)
+    make_world((0.025, 0.055, 0.11), strength=0.55)
 
     mat_floor = make_material("ObsidianFloor", (0.015, 0.022, 0.038), metallic=0.35, roughness=0.14)
     mat_pillar = make_material("DarkPillar", (0.025, 0.035, 0.055), metallic=0.55, roughness=0.28)
@@ -389,7 +389,7 @@ def build_scene_07_crimson_monolith(out_dir: Path) -> dict:
     t0 = time.time()
     clear_scene()
     setup_render(1920, 1080, samples=24, transparent=False)
-    make_world((0.03, 0.008, 0.010), strength=0.22)
+    make_world((0.07, 0.018, 0.022), strength=0.55)
 
     mat_water = make_material("DarkBasaltWater", (0.015, 0.012, 0.016), metallic=0.4, roughness=0.09)
     mat_mono = make_material("ObsidianMonolith", (0.02, 0.022, 0.028), metallic=0.72, roughness=0.22)
@@ -429,8 +429,8 @@ def build_scene_07_crimson_monolith(out_dir: Path) -> dict:
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.17, location=(0.0, 3.2, 1.42))
     bpy.context.active_object.data.materials.append(mat_sil)
 
-    add_area_light("CrimsonKey", (0.0, 10.0, 8.2), (65, 0, 0), (1.0, 0.14, 0.10), 680.0, 3.5)
-    add_area_light("ColdBackRim", (0.0, 17.0, 9.5), (-45, 0, 0), (0.25, 0.45, 0.75), 320.0, 6.0)
+    add_area_light("CrimsonKey", (0.0, 9.5, 8.2), (65, 0, 0), (1.0, 0.16, 0.12), 1250.0, 4.5)
+    add_area_light("ColdBackRim", (0.0, 16.5, 9.5), (120, 0, 0), (0.35, 0.55, 0.90), 580.0, 7.0)
     add_camera(loc=(0.0, -1.8, 1.35), target=(0.0, 12.5, 5.2), lens=24.0, fstop=2.2)
 
     blend_path = out_dir / "source_blend" / "scene_07_crimson_monolith.blend"
