@@ -60,7 +60,7 @@ def setup_cycles(samples: int = 28) -> None:
 
 
 def setup_hdri_world(hdri_path: Path | None, strength: float = 0.85, fallback_rgb: tuple[float, float, float] = (0.03, 0.05, 0.09)) -> bool:
-    """Attach a verified Poly Haven CC0 HDRI to the Cycles World shader."""
+    """Attach a verified Poly Haven CC0 HDRI (EXR/HDR) to Cycles World; never allow magenta missing texture."""
     world = bpy.data.worlds.new("SAN_HDRI_World")
     bpy.context.scene.world = world
     nt = world.node_tree
@@ -72,10 +72,19 @@ def setup_hdri_world(hdri_path: Path | None, strength: float = 0.85, fallback_rg
 
     if hdri_path and hdri_path.exists():
         try:
-            env = nt.nodes.new("ShaderNodeTexEnvironment")
-            env.image = bpy.data.images.load(str(hdri_path))
-            nt.links.new(env.outputs["Color"], bg.inputs["Color"])
-            return True
+            img = bpy.data.images.load(str(hdri_path.resolve()))
+            img.reload()
+            if img.size[0] > 0 and img.size[1] > 0:
+                env = nt.nodes.new("ShaderNodeTexEnvironment")
+                env.image = img
+                # Mix HDRI softly with dark cinematic mood tint so lighting is photorealistic & moody
+                mix = nt.nodes.new("ShaderNodeMix")
+                mix.data_type = "RGBA"
+                mix.inputs["Factor"].default_value = 0.55
+                mix.inputs["A"].default_value = (*fallback_rgb, 1.0)
+                nt.links.new(env.outputs["Color"], mix.inputs["B"])
+                nt.links.new(mix.outputs["Result"], bg.inputs["Color"])
+                return True
         except Exception:
             pass
     bg.inputs["Color"].default_value = (*fallback_rgb, 1.0)
@@ -405,20 +414,21 @@ def main() -> int:
     out_dir = build_dir / "blender_plates"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    hdri_studio = build_dir / "hdris" / "studio_small_09_1k.hdr"
-    hdri_night = build_dir / "hdris" / "moonless_golf_1k.hdr"
+    hdri_dir = build_dir / "hdris"
+    hdri_studio = next((p for p in [hdri_dir / "studio_small_09_1k.exr", hdri_dir / "studio_small_09_1k.hdr"] if p.exists()), None)
+    hdri_night = next((p for p in [hdri_dir / "moonless_golf_1k.exr", hdri_dir / "moonless_golf_1k.hdr"] if p.exists()), None)
 
     results = [
-        render_shot05_neural_geonodes(out_dir, hdri_night if hdri_night.exists() else hdri_studio),
+        render_shot05_neural_geonodes(out_dir, hdri_night or hdri_studio),
         render_shot06_chess_hdri(out_dir, hdri_studio),
         render_shot08_protein_hdri(out_dir, hdri_studio),
-        render_shot15_rigged_monolith(out_dir, hdri_night if hdri_night.exists() else hdri_studio),
+        render_shot15_rigged_monolith(out_dir, hdri_night or hdri_studio),
     ]
     ev = {
         "engine": "Blender Cycles CPU (Python API — NOT Blender MCP)",
         "blender_version": bpy.app.version_string,
         "plates_rendered": len(results),
-        "hdris_used": [str(p.name) for p in [hdri_studio, hdri_night] if p.exists()],
+        "hdris_used": [str(p.name) for p in [hdri_studio, hdri_night] if p is not None],
         "mist_depth_pass_enabled": True,
         "scenes": results,
     }

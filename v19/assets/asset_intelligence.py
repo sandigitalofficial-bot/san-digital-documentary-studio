@@ -63,9 +63,11 @@ def strip_html(text: str) -> str:
     return re.sub(r"<[^>]+>", "", text or "").replace("\n", " ").strip()
 
 
-def normalize_16x9_plate(raw_path: Path, out_jpg: Path) -> bool:
+def normalize_16x9_plate(raw_path: Path, out_jpg: Path, min_luma: float = 16.0) -> bool:
     img = cv2.imread(str(raw_path), cv2.IMREAD_COLOR)
     if img is None or img.shape[0] < 400 or img.shape[1] < 600:
+        return False
+    if float(np.mean(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))) < min_luma:
         return False
     h, w = img.shape[:2]
     target_ratio = 16.0 / 9.0
@@ -86,8 +88,14 @@ def normalize_16x9_plate(raw_path: Path, out_jpg: Path) -> bool:
 def fetch_polyhaven_hdri(hdri_id: str, dest_dir: Path) -> dict[str, Any] | None:
     try:
         files = http_get_json(f"https://api.polyhaven.com/files/{hdri_id}")
-        hdr_url = files["hdri"]["1k"]["hdr"]["url"]
-        out_hdr = dest_dir / f"{hdri_id}_1k.hdr"
+        # Prefer EXR (natively supported in all Blender builds) or HDR fallback
+        if "exr" in files.get("hdri", {}).get("1k", {}):
+            hdr_url = files["hdri"]["1k"]["exr"]["url"]
+            ext = "exr"
+        else:
+            hdr_url = files["hdri"]["1k"]["hdr"]["url"]
+            ext = "hdr"
+        out_hdr = dest_dir / f"{hdri_id}_1k.{ext}"
         sha = http_download(hdr_url, out_hdr)
         return {
             "asset_key": f"hdri_{hdri_id}",
@@ -232,7 +240,7 @@ def main() -> int:
         ("wiki_supercomputer", ["Frontier supercomputer Oak Ridge", "Summit supercomputer racks", "CERN data center servers"]),
         ("wiki_go_board", ["Go board stones goban", "Go game board close up"]),
         ("wiki_human_eye_macro", ["human iris macro eye close up", "blue eye macro photography"]),
-        ("wiki_silicon_wafer", ["silicon wafer microchip", "microprocessor wafer macro"]),
+        ("wiki_silicon_wafer", ["silicon wafer semiconductor close up", "integrated circuit die macro", "CPU wafer lithography"]),
         ("wiki_futuristic_skyline", ["Tokyo skyline night skyscrapers", "Shanghai Pudong skyline twilight"]),
         ("wiki_biotech_robotics_lab", ["modern laboratory scientist microscope", "robotic arm laboratory"]),
         ("wiki_fusion_tokamak", ["JET tokamak plasma interior", "Wendelstein 7-X plasma", "ITER tokamak interior"]),
