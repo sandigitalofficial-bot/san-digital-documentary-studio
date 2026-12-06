@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "project_id": "SAN-DOC-V17-001",
+  "title": "What If Artificial Intelligence Surpasses Human Intelligence?",
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9",
+    "target_duration_seconds": 60.0,
+    "video_codec": "h264",
+    "audio_sample_rate_hz": 48000,
+    "audio_channels": 2,
+    "loudness_lufs": -14.0
+  },
+  "cinematic_dna": {
+    "visual_style": "Futuristic 2D/2.5D Vector Scientific Documentary (Obsidian, Electric Cyan, Warm SAN Amber)",
+    "color_palette": ["#060A13", "#00E5FF", "#EA580C", "#F4F8FF", "#EF4444"],
+    "voice_profile": "Kokoro-82M Documentary Narrator (bm_george) / Single-Voice Neural Fallback"
+  },
+  "rendering": {
+    "preferred_engine": "procedural_2d",
+    "execution_location": "remote",
+    "maximum_cost_pkr": 0
+  },
+  "scenes": [
+    {
+      "scene_id": "SCENE-01",
+      "title": "The Cognitive Horizon",
+      "renderer": "scene_01_hook",
+      "duration_seconds": 7.5,
+      "epistemic_label": "ESTABLISHED_FACT",
+      "claim_refs": ["CLAIM-001"],
+      "camera": {"movement": "slow_horizon_rise"},
+      "visual_direction": "Parallax cosmic horizon arc, concentric rotating neural rings, kinetic documentary title reveal.",
+      "narration_text": "For three hundred thousand years, human intelligence has stood unchallenged on Earth. What if that era ends?"
+    },
+    {
+      "scene_id": "SCENE-02",
+      "title": "Neural Architecture",
+      "renderer": "scene_02_neural_net",
+      "duration_seconds": 8.0,
+      "epistemic_label": "ESTABLISHED_FACT",
+      "claim_refs": ["CLAIM-002"],
+      "camera": {"movement": "dolly_in"},
+      "visual_direction": "Animated 5-layer deep artificial neural network with curved Bezier synapses, glowing photon packets, and live activation tensor telemetry.",
+      "narration_text": "Today, deep neural networks learn by propagating billions of mathematical signals across silicon layers, scaling rapidly with compute."
+    },
+    {
+      "scene_id": "SCENE-03",
+      "title": "Exponential Scaling",
+      "renderer": "scene_03_exponential_chart",
+      "duration_seconds": 8.0,
+      "epistemic_label": "MEASURED_BENCHMARK",
+      "claim_refs": ["CLAIM-002"],
+      "camera": {"movement": "chart_progression"},
+      "visual_direction": "Animated scientific trajectory chart plotting Deep Blue (1997), AlphaGo (2016), AlphaFold 2 (2021), and frontier reasoning models against narrow human specialist baselines.",
+      "narration_text": "In narrow domains, from chess and Go to predicting protein structures, artificial intelligence has already surpassed human experts."
+    },
+    {
+      "scene_id": "SCENE-04",
+      "title": "Human vs. Silicon",
+      "renderer": "scene_04_human_vs_ai",
+      "duration_seconds": 8.0,
+      "epistemic_label": "ESTABLISHED_FACT",
+      "claim_refs": ["CLAIM-003"],
+      "camera": {"movement": "split_comparison"},
+      "visual_direction": "Split-screen scientific infographic comparing an organic warm-amber human brain cortex (86B neurons, 20W) against a high-frequency cyan silicon processor & photonic bus.",
+      "narration_text": "Yet our minds run on eighty-six billion neurons using just twenty watts, while silicon clusters trade efficiency for blinding speed."
+    },
+    {
+      "scene_id": "SCENE-05",
+      "title": "The Intelligence Explosion",
+      "renderer": "scene_05_intelligence_explosion",
+      "duration_seconds": 8.0,
+      "epistemic_label": "HYPOTHETICAL_SCENARIO",
+      "claim_refs": ["CLAIM-004"],
+      "camera": {"movement": "parallax_flyover"},
+      "visual_direction": "3-layer 2.5D parallax futuristic metropolis with autonomous aerial light-trails and an expanding recursive self-improvement orbital nexus.",
+      "narration_text": "In a hypothetical future, an artificial superintelligence could redesign its own algorithms, sparking what theorists call an intelligence explosion."
+    },
+    {
+      "scene_id": "SCENE-06",
+      "title": "Scientific Renaissance",
+      "renderer": "scene_06_scientific_renaissance",
+      "duration_seconds": 7.0,
+      "epistemic_label": "HYPOTHETICAL_SCENARIO",
+      "claim_refs": ["CLAIM-005"],
+      "camera": {"movement": "dual_scientific_orbit"},
+      "visual_direction": "Rotating 2.5D molecular double-helix alongside an articulating precision robotic arm monitoring a glowing magnetic fusion torus.",
+      "narration_text": "Aligned wisely, such systems could accelerate new medicines, unlock clean fusion energy, and transform robotics."
+    },
+    {
+      "scene_id": "SCENE-07",
+      "title": "The Control Problem",
+      "renderer": "scene_07_alignment_risk",
+      "duration_seconds": 7.0,
+      "epistemic_label": "HYPOTHETICAL_SCENARIO",
+      "claim_refs": ["CLAIM-005"],
+      "camera": {"movement": "tension_push"},
+      "visual_direction": "High-contrast crimson and cyan value-alignment vector field showing aligned paths vs. exponentially diverging unaligned goal trajectories.",
+      "narration_text": "Unaligned, even subtle errors in human-defined goals could scale into irreversible global risks."
+    },
+    {
+      "scene_id": "SCENE-08",
+      "title": "The Choice Ahead",
+      "renderer": "scene_08_conclusion",
+      "duration_seconds": 6.5,
+      "epistemic_label": "HYPOTHETICAL_SCENARIO",
+      "claim_refs": ["CLAIM-005"],
+      "camera": {"movement": "horizon_resolve"},
+      "visual_direction": "Golden-cyan rising horizon with warm human and cyan AI rings converging in balanced harmony and closing title statement.",
+      "narration_text": "Superintelligence is not destiny. Whether it uplifts or endangers humanity remains our choice."
+    }
+  ]
+}

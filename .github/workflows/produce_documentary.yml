@@ -1,0 +1,150 @@
+name: SAN Digital Documentary Studio — Autonomous Remote Production (V17.0)
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_slug:
+        description: "Project folder under projects/ to produce"
+        required: true
+        default: "ai-surpasses-human-intelligence"
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  produce-documentary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SAN_RUNNER_LABEL: ubuntu-latest
+      PROJECT_SLUG: ${{ github.event.inputs.project_slug || 'ai-surpasses-human-intelligence' }}
+
+    steps:
+      - name: Checkout isolated studio repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system production dependencies (FFmpeg, Cairo, Fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            ffmpeg \
+            libcairo2-dev \
+            pkg-config \
+            fonts-dejavu-core \
+            fonts-liberation \
+            fontconfig
+          sudo fc-cache -fv
+
+      - name: Install Python production dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir \
+            pycairo \
+            numpy \
+            scipy \
+            opencv-python-headless \
+            kokoro-onnx \
+            edge-tts \
+            faster-whisper
+
+      - name: Stage 0 — Zero-Cost Guardian & Cloud-Only Firewall Admission
+        run: |
+          python core/governance/zero_cost_guardian.py build/financial_ledger.json PHASE_0_ADMISSION
+
+      - name: Stage 1 — Research & Scientific Truth Engine Verification
+        run: |
+          python core/governance/zero_cost_guardian.py build/financial_ledger.json STAGE_1_RESEARCH_VERIFICATION
+          python departments/research/truth_engine.py \
+            "projects/${PROJECT_SLUG}/claims.json" \
+            deliverables/Research_References.md
+
+      - name: Stage 2 — Universal Cinematic Scene Compiler (CSF v1.0 -> OTIO + Script)
+        run: |
+          python core/governance/zero_cost_guardian.py build/financial_ledger.json STAGE_2_CSF_COMPILER
+          python core/compiler/csf_compiler.py \
+            "projects/${PROJECT_SLUG}/project.csf.json" \
+            deliverables
+
+      - name: Stage 3 — Professional Voice Production Studio (Kokoro/Neural + Whisper)
+        run: |
+          python core/governance/zero_cost_guardian.py build/financial_ledger.json STAGE_3_VOICE_STUDIO
+          python departments/audio/voice_studio.py \
+            "projects/${PROJECT_SLUG}/project.csf.json" \
+            build \
+            deliverables
+
+      - name: Stage 4 — Original Cinematic Soundtrack, SFX & -14 LUFS Ducking Master
+        run: |
+          python core/governance/zero_cost_guardian.py build/financial_ledger.json STAGE_4_SOUND_STUDIO
+          python departments/audio/sound_studio.py \
+            "projects/${PROJECT_SLUG}/project.csf.json" \
+            build \
+            deliverables
+
+      - name: Stage 5 — Procedural 2D/2.5D Vector Animation Render (1920x1080 @ 30 FPS)
+        run: |
+          python core/governance/zero_cost_guardian.py build/financial_ledger.json STAGE_5_VISUAL_RENDER
+          python departments/visuals/render_2d_documentary.py \
+            "projects/${PROJECT_SLUG}/project.csf.json" \
+            build
+
+      - name: Stage 6 — Editorial Assembly & Broadcast H.264/AAC Rec.709 Master
+        run: |
+          python core/governance/zero_cost_guardian.py build/financial_ledger.json STAGE_6_EDITORIAL_MASTER
+          python departments/editorial/assemble_master.py build deliverables
+
+      - name: Stage 7 — Independent Quality Laboratory & Compliance Reports
+        run: |
+          python core/governance/zero_cost_guardian.py build/financial_ledger.json STAGE_7_QUALITY_LAB
+          python departments/qa/quality_lab.py \
+            "projects/${PROJECT_SLUG}/project.csf.json" \
+            build \
+            deliverables
+
+      - name: Upload Deliverables as Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: san-documentary-${{ env.PROJECT_SLUG }}-run-${{ github.run_number }}
+          path: |
+            deliverables/Final_Documentary.mp4
+            deliverables/Subtitles.srt
+            deliverables/Narration.wav
+            deliverables/Documentary_Script.md
+            deliverables/Research_References.md
+            deliverables/Production_Report.md
+            deliverables/Quality_Assurance_Report.md
+            deliverables/Financial_Compliance_Report.md
+            deliverables/Timeline.otio
+            deliverables/Storyboard.json
+            deliverables/Thumbnail.jpg
+            deliverables/qa_contact_sheet.jpg
+            build/qa_results.json
+            build/financial_ledger.json
+
+      - name: Publish GitHub Release with Direct Downloadable Links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v17.0.${{ github.run_number }}"
+          gh release create "$TAG" \
+            deliverables/Final_Documentary.mp4 \
+            deliverables/Subtitles.srt \
+            deliverables/Narration.wav \
+            deliverables/Documentary_Script.md \
+            deliverables/Research_References.md \
+            deliverables/Production_Report.md \
+            deliverables/Quality_Assurance_Report.md \
+            deliverables/Financial_Compliance_Report.md \
+            deliverables/Timeline.otio \
+            deliverables/Storyboard.json \
+            deliverables/Thumbnail.jpg \
+            deliverables/qa_contact_sheet.jpg \
+            --title "What If AI Surpasses Human Intelligence? ($TAG)" \
+            --notes-file deliverables/Quality_Assurance_Report.md

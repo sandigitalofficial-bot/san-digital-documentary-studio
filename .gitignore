@@ -1,0 +1,17 @@
+# Build & ephemeral outputs (generated remotely on GitHub Actions)
+build/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.tmp
+*.log
+.env
+*.secret
+*.key
+
+# Deliverables are produced remotely and published via GitHub Releases & Workflow Artifacts
+deliverables/*.mp4
+deliverables/*.wav
+deliverables/*.jpg
+deliverables/*.png
