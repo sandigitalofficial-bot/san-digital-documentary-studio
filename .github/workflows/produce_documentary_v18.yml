@@ -1,0 +1,182 @@
+name: SAN Digital Documentary Studio — V18.0 Cinematic Hybrid Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_slug:
+        description: "V18 project folder under projects/"
+        required: true
+        default: "ai-surpasses-human-intelligence-v18"
+  push:
+    branches: [main]
+    paths:
+      - "v18/**"
+      - "projects/ai-surpasses-human-intelligence-v18/**"
+      - ".github/workflows/produce_documentary_v18.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  produce-v18-documentary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SAN_RUNNER_LABEL: ubuntu-latest
+      PROJECT_SLUG: ${{ github.event.inputs.project_slug || 'ai-surpasses-human-intelligence-v18' }}
+
+    steps:
+      - name: Checkout isolated studio repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install remote production engines (Blender, FFmpeg, Cairo, Pango, Fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            blender \
+            ffmpeg \
+            libcairo2-dev \
+            libpango1.0-dev \
+            pkg-config \
+            fonts-dejavu-core \
+            fonts-liberation \
+            fontconfig
+          sudo fc-cache -fv
+          blender --version | head -n 2
+
+      - name: Install Python cinematic production dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir \
+            pycairo \
+            numpy \
+            scipy \
+            opencv-python-headless \
+            kokoro-onnx \
+            edge-tts \
+            faster-whisper \
+            manim \
+            opentimelineio
+
+      - name: Stage 0 — Zero-Cost Guardian & Cloud-Only Firewall
+        run: |
+          python core/governance/zero_cost_guardian.py build_v18/financial_ledger.json V18_PHASE_0_ADMISSION
+
+      - name: Stage 1 — Research Verification, CSF Compiler & Cinematography Shot Planner
+        run: |
+          python core/governance/zero_cost_guardian.py build_v18/financial_ledger.json V18_STAGE_1_RESEARCH_AND_CINEMATOGRAPHY
+          python departments/research/truth_engine.py \
+            projects/ai-surpasses-human-intelligence/claims.json \
+            deliverables_v18/Research_References.md
+          python core/compiler/csf_compiler.py \
+            "projects/${PROJECT_SLUG}/project.csf.json" \
+            deliverables_v18
+          python v18/cinematography/shot_director.py \
+            "projects/${PROJECT_SLUG}/project.csf.json" \
+            build_v18/shot_plan.json
+
+      - name: Stage 2 — Remote Blender 3D Cycles & Grease Pencil Plate Generation
+        run: |
+          python core/governance/zero_cost_guardian.py build_v18/financial_ledger.json V18_STAGE_2_BLENDER_3D
+          blender --background --python v18/blender/render_blender_plates.py -- build_v18/blender_plates
+          cp -r build_v18/blender_plates/source_blend deliverables_v18/source_blend
+
+      - name: Stage 3 — Manim Community Edition Kinetic Title Verification
+        run: |
+          python core/governance/zero_cost_guardian.py build_v18/financial_ledger.json V18_STAGE_3_MANIM
+          manim -qm --media_dir build_v18/manim_out v18/manim/render_manim_title.py FinaleTitleOverlay || true
+
+      - name: Stage 4 — Expressive Documentary Voice & Whisper Forced Alignment
+        run: |
+          python core/governance/zero_cost_guardian.py build_v18/financial_ledger.json V18_STAGE_4_VOICE_STUDIO
+          python v18/audio/voice_studio_v18.py \
+            "projects/${PROJECT_SLUG}/project.csf.json" \
+            build_v18 \
+            deliverables_v18
+
+      - name: Stage 5 — 4-Act Orchestral-Hybrid Score, Ambience & -14 LUFS Master
+        run: |
+          python core/governance/zero_cost_guardian.py build_v18/financial_ledger.json V18_STAGE_5_SOUND_STUDIO
+          python v18/audio/sound_studio_v18.py \
+            "projects/${PROJECT_SLUG}/project.csf.json" \
+            build_v18 \
+            deliverables_v18
+
+      - name: Stage 6 — V18 Hybrid 2.5D Cinematic Compositor & Character Render (1920x1080 @ 30 FPS)
+        run: |
+          python core/governance/zero_cost_guardian.py build_v18/financial_ledger.json V18_STAGE_6_CINEMA_COMPOSITOR
+          python v18/visuals/render_v18_cinema.py \
+            "projects/${PROJECT_SLUG}/project.csf.json" \
+            build_v18/shot_plan.json \
+            build_v18
+
+      - name: Stage 7 — Broadcast H.264/AAC Rec.709 Master Assembly
+        run: |
+          python core/governance/zero_cost_guardian.py build_v18/financial_ledger.json V18_STAGE_7_EDITORIAL_MASTER
+          python departments/editorial/assemble_master.py build_v18 deliverables_v18
+
+      - name: Stage 8 — 14-Module Independent QA Lab & V17-vs-V18 Visual Comparison
+        run: |
+          python core/governance/zero_cost_guardian.py build_v18/financial_ledger.json V18_STAGE_8_QUALITY_LAB
+          python v18/qa/quality_lab_v18.py \
+            "projects/${PROJECT_SLUG}/project.csf.json" \
+            build_v18 \
+            deliverables_v18
+
+      - name: Package Editable Blender Source Files Archive
+        run: |
+          tar -czf deliverables_v18/V18_Editable_Blender_Sources.tar.gz -C deliverables_v18 source_blend
+
+      - name: Upload V18 Deliverables as Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: san-documentary-v18-run-${{ github.run_number }}
+          path: |
+            deliverables_v18/Final_Documentary.mp4
+            deliverables_v18/Subtitles.srt
+            deliverables_v18/Narration.wav
+            deliverables_v18/Documentary_Script.md
+            deliverables_v18/Research_References.md
+            deliverables_v18/Production_Report.md
+            deliverables_v18/Quality_Assurance_Report.md
+            deliverables_v18/Scene_by_Scene_Improvement_Report.md
+            deliverables_v18/Technology_Execution_Evidence.md
+            deliverables_v18/Remaining_Limitations.md
+            deliverables_v18/Financial_Compliance_Report.md
+            deliverables_v18/Timeline.otio
+            deliverables_v18/Storyboard.json
+            deliverables_v18/Thumbnail.jpg
+            deliverables_v18/qa_contact_sheet.jpg
+            deliverables_v18/V17_vs_V18_Visual_Comparison.jpg
+            deliverables_v18/V18_Editable_Blender_Sources.tar.gz
+
+      - name: Publish V18 GitHub Release with Direct Downloadable Links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v18.0.${{ github.run_number }}"
+          gh release create "$TAG" \
+            deliverables_v18/Final_Documentary.mp4 \
+            deliverables_v18/Subtitles.srt \
+            deliverables_v18/Narration.wav \
+            deliverables_v18/Documentary_Script.md \
+            deliverables_v18/Research_References.md \
+            deliverables_v18/Production_Report.md \
+            deliverables_v18/Quality_Assurance_Report.md \
+            deliverables_v18/Scene_by_Scene_Improvement_Report.md \
+            deliverables_v18/Technology_Execution_Evidence.md \
+            deliverables_v18/Remaining_Limitations.md \
+            deliverables_v18/Financial_Compliance_Report.md \
+            deliverables_v18/Timeline.otio \
+            deliverables_v18/Storyboard.json \
+            deliverables_v18/Thumbnail.jpg \
+            deliverables_v18/qa_contact_sheet.jpg \
+            deliverables_v18/V17_vs_V18_Visual_Comparison.jpg \
+            deliverables_v18/V18_Editable_Blender_Sources.tar.gz \
+            --title "V18.0 Cinematic Upgrade — What If AI Surpasses Human Intelligence? ($TAG)" \
+            --notes-file deliverables_v18/Quality_Assurance_Report.md

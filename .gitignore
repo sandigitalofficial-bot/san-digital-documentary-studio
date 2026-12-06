@@ -1,5 +1,7 @@
 # Build & ephemeral outputs (generated remotely on GitHub Actions)
 build/
+build_v18/
+deliverables_v18/
 __pycache__/
 *.pyc
 *.pyo

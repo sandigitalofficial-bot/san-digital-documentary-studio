@@ -9,6 +9,10 @@ on:
         default: "ai-surpasses-human-intelligence"
   push:
     branches: [main]
+    paths:
+      - "departments/**"
+      - "projects/ai-surpasses-human-intelligence/**"
+      - ".github/workflows/produce_documentary.yml"
 
 permissions:
   contents: write
