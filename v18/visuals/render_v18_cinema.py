@@ -676,14 +676,14 @@ def render_v18_scene_06_daylight_renaissance(t_local: float, dur: float, t_globa
     # LEFT: Animated Human Scientist silhouette examining molecular hologram
     draw_human_silhouette(ctx, W * 0.34, H * 0.86, 1.55, t_local, (1.0, 0.88, 0.62, 0.9), reaching=True)
 
-    # RIGHT: Sleek Articulated Humanoid Robot Assistant (white ceramic & teal joints)
+    # RIGHT: Sleek Articulated Humanoid Robot Assistant (brushed titanium & cyan visor for crisp daylight contrast)
     rx, ry = W * 0.66, H * 0.86
     ctx.save()
     ctx.translate(rx, ry)
     bob = math.sin(t_local * 2.0 + 1.0) * 3.0
-    # Torso & legs (clean ceramic white-grey)
-    ctx.set_source_rgba(0.95, 0.97, 0.99, 0.98)
-    ctx.rectangle(-26, -240 + bob, 52, 125)
+    # Torso & legs (sleek slate-titanium metallic silhouette)
+    ctx.set_source_rgba(0.16, 0.22, 0.30, 0.98)
+    ctx.rectangle(-28, -242 + bob, 56, 128)
     ctx.fill()
     ctx.set_line_width(18.0)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
@@ -698,10 +698,14 @@ def render_v18_scene_06_daylight_renaissance(t_local: float, dur: float, t_globa
     ctx.line_to(-132, -265 + math.sin(t_local * 1.8) * 6.0)
     ctx.stroke()
     # Sleek visor head
-    ctx.arc(0, -278 + bob, 26, 0, math.tau)
+    ctx.arc(0, -278 + bob, 27, 0, math.tau)
     ctx.fill()
-    ctx.set_source_rgba(0.0, 0.78, 0.92, 0.95)
-    ctx.rectangle(-24, -286 + bob, 22, 11)
+    ctx.set_source_rgba(0.0, 0.84, 0.98, 0.98)
+    ctx.rectangle(-25, -286 + bob, 24, 11)
+    ctx.fill()
+    # Subtle glowing shoulder joint accent
+    ctx.set_source_rgba(0.95, 0.55, 0.16, 0.95)
+    ctx.arc(-26, -220 + bob, 7.0, 0, math.tau)
     ctx.fill()
     ctx.restore()
 

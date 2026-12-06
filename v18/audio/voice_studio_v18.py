@@ -96,11 +96,11 @@ def format_ass_time(s: float) -> str:
     return f"{h:d}:{m:02d}:{sec:02d}.{cs:02d}"
 
 
-def generate_subtitles(narration_wav: Path, srt_path: Path, ass_path: Path) -> dict[str, Any]:
+def generate_subtitles(narration_wav: Path, srt_path: Path, ass_path: Path, prompt_hint: str = "") -> dict[str, Any]:
     from faster_whisper import WhisperModel  # type: ignore
 
     model = WhisperModel("base.en", device="cpu", compute_type="int8")
-    segments, info = model.transcribe(str(narration_wav), word_timestamps=True, beam_size=5)
+    segments, info = model.transcribe(str(narration_wav), word_timestamps=True, beam_size=5, initial_prompt=prompt_hint or None)
     words = []
     parts = []
     for seg in segments:
@@ -206,8 +206,8 @@ def main() -> int:
             run_cmd(["ffmpeg", "-y", "-i", str(raw_mp3), "-ar", "48000", "-ac", "1", str(raw_wav)])
 
         raw_dur = probe_duration(raw_wav)
-        avail_s = max(1.0, dur_s - pad_in - 0.30)
-        atempo = [f"atempo={min(1.14, raw_dur / avail_s):.4f}"] if raw_dur > avail_s else []
+        avail_s = max(1.0, dur_s - pad_in - 0.35)
+        atempo = [f"atempo={min(1.24, raw_dur / avail_s):.4f}"] if raw_dur > avail_s else []
 
         # Warm documentary vocal mastering (no harsh silenceremove)
         afilter = ",".join(
@@ -225,6 +225,13 @@ def main() -> int:
 
         _, seg_data = wavfile.read(norm_wav)
         seg_f32 = seg_data.astype(np.float32) / 32768.0
+        # Enforce strict non-overlapping scene window so narration never bleeds into the next scene
+        window_max = int(round((dur_s - pad_in - 0.15) * sr))
+        if seg_f32.shape[0] > window_max:
+            seg_f32 = seg_f32[:window_max].copy()
+            fade_n = min(int(0.08 * sr), seg_f32.shape[0])
+            seg_f32[-fade_n:] *= np.linspace(1.0, 0.0, fade_n, dtype=np.float32)
+
         start_idx = int(round((cursor_s + pad_in) * sr))
         max_len = min(seg_f32.shape[0], total_samples - start_idx)
         if max_len > 0:
@@ -237,7 +244,8 @@ def main() -> int:
     narration_wav = deliverables_dir / "Narration.wav"
     wavfile.write(narration_wav, sr, (stereo * 32767.0).astype(np.int16))
 
-    whisper_info = generate_subtitles(narration_wav, deliverables_dir / "Subtitles.srt", audio_dir / "subtitles.ass")
+    full_script_hint = " ".join(sc["narration_text"].strip() for sc in csf["scenes"])
+    whisper_info = generate_subtitles(narration_wav, deliverables_dir / "Subtitles.srt", audio_dir / "subtitles.ass", prompt_hint=full_script_hint)
     (audio_dir / "voice_meta.json").write_text(
         json.dumps({"voice_engine": voice_engine, "timings": timings, "whisper_verification": whisper_info}, indent=2),
         encoding="utf-8",

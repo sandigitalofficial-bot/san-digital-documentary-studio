@@ -142,22 +142,10 @@ def try_add_grease_pencil_halo(center: tuple[float, float, float], radius: float
     try:
         # Blender 4.3+ / 5.0 GPv3 API
         if hasattr(bpy.data, "grease_pencils_v3"):
-            gp_data = bpy.data.grease_pencils_v3.new("SAN_GP_Halo")
-            gp_obj = bpy.data.objects.new("SAN_GP_Halo", gp_data)
-            bpy.context.collection.objects.link(gp_obj)
-            layer = gp_data.layers.new("InkRing")
-            frame = layer.frames.new(1)
-            n_pts = 48
-            frame.drawing.add_strokes([n_pts])
-            stroke = frame.drawing.strokes[0]
-            for i in range(n_pts):
-                ang = (i / (n_pts - 1)) * math.tau
-                stroke.points[i].position = (
-                    center[0] + math.cos(ang) * radius,
-                    center[1],
-                    center[2] + math.sin(ang) * radius,
-                )
-                stroke.points[i].radius = 0.06
+            bpy.ops.object.grease_pencil_add(type="STROKE", location=center)
+            gp_obj = bpy.context.active_object
+            gp_obj.name = "SAN_GP_Halo"
+            gp_obj.scale = (radius * 0.5, radius * 0.5, radius * 0.5)
             return True
 
         gp_data = bpy.data.grease_pencils.new("SAN_GP_Halo")
@@ -274,8 +262,8 @@ def build_scene_03_protein_chess(out_dir: Path) -> dict:
     mat_table = make_material("SlateTable", (0.02, 0.025, 0.032), metallic=0.25, roughness=0.12)
     mat_chess = make_material("ObsidianKing", (0.04, 0.05, 0.07), metallic=0.85, roughness=0.16)
     mat_gold = make_material("GoldAccent", (0.95, 0.62, 0.20), metallic=0.92, roughness=0.18, emission_color=(1.0, 0.55, 0.15), emission_strength=1.2)
-    mat_prot_c = make_material("ProteinCyan", (0.0, 0.88, 1.0), metallic=0.2, roughness=0.15, emission_color=(0.0, 0.85, 1.0), emission_strength=4.5)
-    mat_prot_a = make_material("ProteinAmber", (1.0, 0.5, 0.15), metallic=0.2, roughness=0.15, emission_color=(1.0, 0.48, 0.14), emission_strength=4.0)
+    mat_prot_c = make_material("ProteinCyan", (0.04, 0.72, 0.88), metallic=0.45, roughness=0.22, emission_color=(0.0, 0.75, 0.95), emission_strength=1.1)
+    mat_prot_a = make_material("ProteinAmber", (0.95, 0.48, 0.14), metallic=0.45, roughness=0.22, emission_color=(0.95, 0.45, 0.12), emission_strength=1.0)
 
     # Reflective slate studio tabletop
     bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
@@ -292,8 +280,8 @@ def build_scene_03_protein_chess(out_dir: Path) -> dict:
         ("cube", (0, 0, 2.90), (0.22, 0.08, 0.07), mat_gold),
     ]
     king_parent = bpy.data.objects.new("ChessKing", None)
-    king_parent.location = (-2.1, 0.2, 0.0)
-    king_parent.rotation_euler = (math.radians(8), math.radians(-14), math.radians(18))
+    king_parent.location = (-1.65, 0.2, 0.0)
+    king_parent.rotation_euler = (math.radians(6), math.radians(-12), math.radians(18))
     bpy.context.collection.objects.link(king_parent)
 
     for kind, loc, sc, mat in king_parts:
@@ -311,20 +299,20 @@ def build_scene_03_protein_chess(out_dir: Path) -> dict:
         obj.parent = king_parent
 
     # RIGHT: 3D Folded Protein Ribbon Sculpture suspended in laboratory light
-    px, py, pz = 1.85, 0.0, 1.85
+    px, py, pz = 1.45, 0.0, 1.70
     for i in range(44):
         u = i / 43.0
         t_ang = u * math.tau * 3.0
-        rx = px + math.cos(t_ang) * (0.95 + 0.35 * math.sin(u * math.pi * 2))
-        ry = py + math.sin(t_ang) * (0.95 + 0.35 * math.cos(u * math.pi * 3))
-        rz = 0.55 + u * 2.55 + 0.28 * math.sin(t_ang * 1.5)
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.19, location=(rx, ry, rz))
+        rx = px + math.cos(t_ang) * (0.72 + 0.28 * math.sin(u * math.pi * 2))
+        ry = py + math.sin(t_ang) * (0.72 + 0.28 * math.cos(u * math.pi * 3))
+        rz = 0.50 + u * 2.35 + 0.22 * math.sin(t_ang * 1.5)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.125, location=(rx, ry, rz))
         bpy.context.active_object.data.materials.append(mat_prot_c if i % 4 != 0 else mat_prot_a)
 
     # Dramatic museum chiaroscuro lighting
-    add_area_light("WarmKey", (-5.0, -3.5, 4.8), (48, 0, -52), (1.0, 0.72, 0.42), 260.0, 3.2)
-    add_area_light("CoolRim", (5.2, 2.8, 4.2), (55, 0, 128), (0.15, 0.85, 1.0), 310.0, 3.5)
-    add_camera(loc=(0.0, -6.2, 2.15), target=(0.0, 0.0, 1.55), lens=48.0, fstop=2.2)
+    add_area_light("WarmKey", (-5.0, -3.5, 4.8), (48, 0, -52), (1.0, 0.72, 0.42), 340.0, 3.5)
+    add_area_light("CoolRim", (5.2, 2.8, 4.2), (55, 0, 128), (0.15, 0.85, 1.0), 340.0, 3.8)
+    add_camera(loc=(0.0, -7.8, 2.25), target=(0.0, 0.0, 1.45), lens=38.0, fstop=2.8)
 
     blend_path = out_dir / "source_blend" / "scene_03_protein_chess.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))

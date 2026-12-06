@@ -269,7 +269,7 @@ def main() -> int:
         "| Technology | Status | Actual Execution Evidence |",
         "| :--- | :--- | :--- |",
         f"| **Blender (Cycles CPU)** | `VERIFIED EXECUTED` | Blender `{blender_ev['blender_version']}` rendered `{blender_ev['plates_rendered']}` 1920×1080 plates + 4 editable `.blend` files |",
-        f"| **Blender Grease Pencil** | `VERIFIED EXECUTED` | Verified in `scene_02_neural_cathedral.blend` (`grease_pencil_verified={blender_ev['scenes'][0].get('grease_pencil_verified')}`) |",
+        f"| **Blender Grease Pencil** | `{'VERIFIED EXECUTED' if blender_ev['scenes'][0].get('grease_pencil_verified') else 'FALLBACK/NOT VERIFIED'}` | Scene 2 GPv3 check (`grease_pencil_verified={blender_ev['scenes'][0].get('grease_pencil_verified')}`) |",
         f"| **Manim Community Edition** | `{'VERIFIED EXECUTED' if manim_mp4 else 'SKIPPED/FALLBACK'}` | Rendered `FinaleTitleOverlay` (`{manim_mp4[0].name if manim_mp4 else 'N/A'}`) |",
         "| **PyCairo + OpenCV + NumPy** | `VERIFIED EXECUTED` | Composited `1800` 1920×1080 30 FPS frames with bloom, color psychology & parallax |",
         "| **FFmpeg (H.264 / AAC / EBU R128)** | `VERIFIED EXECUTED` | Sidechain ducking, two-pass `-14.0 LUFS` mastering, Rec.709 H.264 encode |",
