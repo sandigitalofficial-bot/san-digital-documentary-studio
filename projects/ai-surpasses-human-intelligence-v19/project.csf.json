@@ -1,0 +1,63 @@
+{
+  "schema_version": "3.0",
+  "edition": "V19.0 — Advanced Artistic Intelligence & 18-Shot Cinematic Documentary",
+  "project_id": "SAN-DOC-V19-001",
+  "baselines": ["v17.0.2", "v18.0.5"],
+  "title": "What If Artificial Intelligence Surpasses Human Intelligence?",
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9",
+    "target_duration_seconds": 60.0,
+    "video_codec": "h264",
+    "audio_sample_rate_hz": 48000,
+    "audio_channels": 2,
+    "loudness_lufs": -14.0
+  },
+  "artistic_direction": {
+    "visual_identity": "Prestige Science Documentary (Real Licensed Scientific & Orbital Photography + Poly Haven HDRI-Lit Blender 5.0 PBR 3D + Manim Mathematical Motion + Unified Filmic Teal-Amber Color Script)",
+    "editorial_rhythm": "18-shot dynamic documentary cut (2.8s–3.8s average shot length) with motivated camera moves, depth-of-field simulation, J/L-cut narration bridges, and zero primitive stick figures or PowerPoint slides.",
+    "color_script": {
+      "act_1_origins": "Deep orbital blue & warm golden sunrise -> neural gold -> cool data-center cyan",
+      "act_2_thresholds": "Museum chiaroscuro obsidian/gold -> crisp scientific teal -> warm human amber vs. silicon iridescence",
+      "act_3_explosion": "Atmospheric twilight city indigo/gold -> luminous Manim cyan -> sunlit ivory laboratory -> radiant fusion plasma",
+      "act_4_reckoning": "Noir crimson monolithic shadows -> resolving into poetic golden-blue dawn over Earth"
+    }
+  },
+  "rendering": {
+    "preferred_engine": "v19_hybrid_licensed_blender_manim",
+    "execution_location": "remote",
+    "maximum_cost_pkr": 0
+  },
+  "narration_beats": [
+    {"beat_id": "BEAT-01", "start_s": 0.35, "end_s": 6.00, "speed": 0.92, "tone": "awe_wonder", "text": "For three hundred thousand years, one mind has shaped the fate of Earth. What happens if we are no longer the smartest?"},
+    {"beat_id": "BEAT-02", "start_s": 6.35, "end_s": 14.70, "speed": 0.95, "tone": "scientific_curiosity", "text": "Our thoughts travel along living neural pathways. Inside modern supercomputers, artificial neural networks now process oceans of knowledge at staggering scale."},
+    {"beat_id": "BEAT-03", "start_s": 15.15, "end_s": 23.30, "speed": 0.95, "tone": "authoritative_discovery", "text": "From chess and Go to folding the three-dimensional proteins of life, machines have already crossed thresholds once thought uniquely human."},
+    {"beat_id": "BEAT-04", "start_s": 23.75, "end_s": 29.75, "speed": 0.94, "tone": "analytical_contrast", "text": "A human brain runs eighty-six billion neurons on twenty watts, while silicon wafers trade biological elegance for relentless speed."},
+    {"beat_id": "BEAT-05", "start_s": 30.25, "end_s": 37.75, "speed": 0.93, "tone": "speculative_tension", "text": "In a hypothetical future, a superintelligent system could rewrite its own architecture, sparking an intelligence explosion."},
+    {"beat_id": "BEAT-06", "start_s": 38.20, "end_s": 45.75, "speed": 0.95, "tone": "hopeful_vision", "text": "Guided with wisdom, such systems could accelerate new medicines, transform robotics, and help unlock abundant clean fusion energy."},
+    {"beat_id": "BEAT-07", "start_s": 46.25, "end_s": 52.50, "speed": 0.90, "tone": "solemn_warning", "text": "Yet if its goals drift from human values, unchecked capability could become an irreversible global risk."},
+    {"beat_id": "BEAT-08", "start_s": 53.05, "end_s": 59.30, "speed": 0.89, "tone": "poetic_resolution", "text": "Superintelligence is not destiny. Whether it uplifts or endangers humanity remains our choice."}
+  ],
+  "shots": [
+    {"shot_id": "SHOT-01", "act": 1, "duration_seconds": 3.2, "shot_type": "WIDE_ORBITAL_ESTABLISHING", "asset_key": "nasa_earth_sunrise", "epistemic_label": "ESTABLISHED_FACT", "camera": {"zoom": [1.02, 1.10], "pan_x": [-18, 18], "pan_y": [10, -12]}, "grade": "golden_orbital", "overlay": "opening_title", "caption": "", "narrative_purpose": "Open with real NASA orbital dawn over Earth to anchor humanity's planetary era."},
+    {"shot_id": "SHOT-02", "act": 1, "duration_seconds": 3.0, "shot_type": "WIDE_ATMOSPHERIC", "asset_key": "wiki_night_sky_human", "epistemic_label": "ESTABLISHED_FACT", "camera": {"zoom": [1.08, 1.00], "pan_x": [12, -12], "pan_y": [14, -10]}, "grade": "warm_twilight", "overlay": "star_motes", "caption": "", "narrative_purpose": "Establish human contemplation under the cosmos as the opening question lands."},
+    {"shot_id": "SHOT-03", "act": 1, "duration_seconds": 3.0, "shot_type": "MACRO_SCIENTIFIC", "asset_key": "wiki_brain_connectome", "epistemic_label": "ESTABLISHED_FACT", "camera": {"zoom": [1.00, 1.12], "pan_x": [-10, 10], "pan_y": [0, 0]}, "grade": "neural_amber", "overlay": "synapse_pulse", "caption": "HUMAN CONNECTOME  ·  BIOLOGICAL PATHWAYS", "narrative_purpose": "Show real scientific brain tractography rather than a cartoon brain diagram."},
+    {"shot_id": "SHOT-04", "act": 1, "duration_seconds": 3.0, "shot_type": "WIDE_ARCHITECTURAL", "asset_key": "wiki_supercomputer", "epistemic_label": "ESTABLISHED_FACT", "camera": {"zoom": [1.00, 1.11], "pan_x": [0, 0], "pan_y": [8, -8]}, "grade": "datacenter_cyan", "overlay": "optical_scan", "caption": "HYPERSCALE SUPERCOMPUTING INFRASTRUCTURE", "narrative_purpose": "Ground artificial intelligence in real physical supercomputing infrastructure."},
+    {"shot_id": "SHOT-05", "act": 1, "duration_seconds": 2.8, "shot_type": "DOLLY_3D_HERO", "asset_key": "blender_neural_geonodes", "epistemic_label": "ESTABLISHED_FACT", "camera": {"zoom": [1.00, 1.13], "pan_x": [0, 0], "pan_y": [0, -10]}, "grade": "hdri_sapphire", "overlay": "bokeh_depth", "caption": "", "narrative_purpose": "Blender 5.0 HDRI + Geometry Nodes 3D neural architecture showing multi-layer parallel compute."},
+    {"shot_id": "SHOT-06", "act": 2, "duration_seconds": 2.8, "shot_type": "MACRO_CHIAROSCURO_3D", "asset_key": "blender_chess_hdri", "epistemic_label": "MEASURED_BENCHMARK", "camera": {"zoom": [1.02, 1.10], "pan_x": [-16, 12], "pan_y": [0, 0]}, "grade": "museum_gold", "overlay": "dust_motes", "caption": "1997  ·  DEEP BLUE DEFEATS WORLD CHESS CHAMPION", "narrative_purpose": "Dramatic HDRI-lit PBR chess king illustrating the 1997 strategic milestone."},
+    {"shot_id": "SHOT-07", "act": 2, "duration_seconds": 2.8, "shot_type": "OVERHEAD_MACRO", "asset_key": "wiki_go_board", "epistemic_label": "MEASURED_BENCHMARK", "camera": {"zoom": [1.10, 1.02], "pan_x": [14, -14], "pan_y": [-8, 8]}, "grade": "museum_teal", "overlay": "focus_vignette", "caption": "2016  ·  ALPHAGO MASTERS INTUITIVE STRATEGY", "narrative_purpose": "Real overhead Go board photography establishing the 2016 intuition milestone."},
+    {"shot_id": "SHOT-08", "act": 2, "duration_seconds": 3.0, "shot_type": "SCIENTIFIC_3D_MACRO", "asset_key": "blender_protein_hdri", "epistemic_label": "MEASURED_BENCHMARK", "camera": {"zoom": [1.00, 1.11], "pan_x": [-12, 14], "pan_y": [6, -6]}, "grade": "bio_cyan", "overlay": "bokeh_depth", "caption": "2021  ·  ALPHAFOLD 2 PREDICTS 3D PROTEIN STRUCTURES", "narrative_purpose": "Blender 5.0 HDRI-lit 3D folded protein structure illustrating scientific breakthrough."},
+    {"shot_id": "SHOT-09", "act": 2, "duration_seconds": 3.2, "shot_type": "PORTRAIT_CLOSEUP", "asset_key": "wiki_human_eye_macro", "epistemic_label": "ESTABLISHED_FACT", "camera": {"zoom": [1.00, 1.12], "pan_x": [-8, 8], "pan_y": [0, 0]}, "grade": "warm_portrait", "overlay": "light_glint", "caption": "~86 BILLION NEURONS  ·  ~20 WATTS", "narrative_purpose": "Intimate macro human eye portrait conveying biological intelligence & energy efficiency."},
+    {"shot_id": "SHOT-10", "act": 2, "duration_seconds": 3.2, "shot_type": "EXTREME_MACRO_HARDWARE", "asset_key": "wiki_silicon_wafer", "epistemic_label": "ESTABLISHED_FACT", "camera": {"zoom": [1.08, 1.00], "pan_x": [-24, 24], "pan_y": [0, 0]}, "grade": "silicon_cyan", "overlay": "optical_scan", "caption": "SILICON COMPUTE  ·  MEGAWATT CLUSTERS", "narrative_purpose": "Real silicon microprocessor wafer macro contrasting hardware scale with biological power."},
+    {"shot_id": "SHOT-11", "act": 3, "duration_seconds": 4.0, "shot_type": "AERIAL_WIDE_COMPOSITE", "asset_key": "wiki_futuristic_skyline", "epistemic_label": "HYPOTHETICAL_SCENARIO", "camera": {"zoom": [1.00, 1.09], "pan_x": [-22, 22], "pan_y": [10, -10]}, "grade": "twilight_city", "overlay": "aerial_trails", "caption": "HYPOTHETICAL SCENARIO  ·  SUPERINTELLIGENCE", "narrative_purpose": "Real illuminated megacity skyline evoking a world transformed by advanced intelligence."},
+    {"shot_id": "SHOT-12", "act": 3, "duration_seconds": 4.0, "shot_type": "MOTION_GRAPHICS_MANIM", "asset_key": "manim_recursive_loop", "epistemic_label": "HYPOTHETICAL_SCENARIO", "camera": {"zoom": [1.00, 1.04], "pan_x": [0, 0], "pan_y": [0, 0]}, "grade": "manim_clean", "overlay": "none", "caption": "", "narrative_purpose": "Real Manim Community Edition animation explaining recursive self-improvement clearly."},
+    {"shot_id": "SHOT-13", "act": 3, "duration_seconds": 4.0, "shot_type": "MEDIUM_BRIGHT_LAB", "asset_key": "wiki_biotech_robotics_lab", "epistemic_label": "HYPOTHETICAL_SCENARIO", "camera": {"zoom": [1.00, 1.08], "pan_x": [-18, 18], "pan_y": [0, 0]}, "grade": "daylight_clean", "overlay": "sunbeams", "caption": "ACCELERATED MEDICINE & PRECISION ROBOTICS", "narrative_purpose": "Bright daylight laboratory & robotics imagery representing aligned scientific breakthroughs."},
+    {"shot_id": "SHOT-14", "act": 3, "duration_seconds": 4.0, "shot_type": "WIDE_SCIENTIFIC_ENERGY", "asset_key": "wiki_fusion_tokamak", "epistemic_label": "HYPOTHETICAL_SCENARIO", "camera": {"zoom": [1.02, 1.11], "pan_x": [0, 0], "pan_y": [6, -6]}, "grade": "fusion_warm", "overlay": "plasma_glow", "caption": "CLEAN FUSION ENERGY CONTROL", "narrative_purpose": "Real tokamak fusion chamber imagery illustrating AI-assisted plasma control."},
+    {"shot_id": "SHOT-15", "act": 4, "duration_seconds": 3.5, "shot_type": "LOW_ANGLE_3D_ARMATURE", "asset_key": "blender_rigged_monolith", "epistemic_label": "HYPOTHETICAL_SCENARIO", "camera": {"zoom": [1.00, 1.10], "pan_x": [0, 0], "pan_y": [10, -6]}, "grade": "noir_crimson", "overlay": "crimson_flare", "caption": "", "narrative_purpose": "Blender 5.0 HDRI + Armature-rigged human character facing towering monolithic AI aperture."},
+    {"shot_id": "SHOT-16", "act": 4, "duration_seconds": 3.3, "shot_type": "DRAMATIC_CLOSEUP_3D", "asset_key": "blender_rigged_monolith", "epistemic_label": "HYPOTHETICAL_SCENARIO", "camera": {"zoom": [1.28, 1.44], "pan_x": [0, 0], "pan_y": [-95, -110]}, "grade": "noir_crimson_tight", "overlay": "crimson_flare", "caption": "THE ALIGNMENT & CONTROL CHALLENGE", "narrative_purpose": "Tight dramatic push-in on the crimson AI aperture symbolizing misaligned objectives."},
+    {"shot_id": "SHOT-17", "act": 4, "duration_seconds": 3.6, "shot_type": "POETIC_WIDE_DAWN", "asset_key": "nasa_earth_horizon_gold", "epistemic_label": "HYPOTHETICAL_SCENARIO", "camera": {"zoom": [1.10, 1.00], "pan_x": [16, -16], "pan_y": [-8, 8]}, "grade": "golden_dawn", "overlay": "star_motes", "caption": "", "narrative_purpose": "Return to Earth's luminous horizon to bookend the documentary emotionally."},
+    {"shot_id": "SHOT-18", "act": 4, "duration_seconds": 3.6, "shot_type": "CINEMA_FINALE_MANIM", "asset_key": "manim_finale_title", "epistemic_label": "HYPOTHETICAL_SCENARIO", "camera": {"zoom": [1.00, 1.02], "pan_x": [0, 0], "pan_y": [0, 0]}, "grade": "golden_dawn", "overlay": "finale_composite", "caption": "", "narrative_purpose": "Manim-rendered closing editorial statement composited over the golden dawn horizon."}
+  ]
+}
