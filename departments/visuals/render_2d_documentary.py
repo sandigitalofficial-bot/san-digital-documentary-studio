@@ -157,6 +157,7 @@ def draw_centered_text(
     ctx.set_source_rgba(*rgba)
     ctx.move_to(cx - ext.width / 2 - ext.x_bearing, cy)
     ctx.show_text(text)
+    ctx.new_path()
 
 
 # ---------------------------------------------------------------------------
@@ -444,7 +445,7 @@ def render_scene_04_human_vs_ai(ctx: cairo.Context, t_local: float, dur: float, 
     ctx.stroke()
 
     # LEFT: Human Brain Organic Neural Network (Warm Amber)
-    lcx, lcy = W * 0.26, H * 0.48
+    lcx, lcy = W * 0.26, H * 0.435
     # Stylized brain silhouette (two hemispheres via smooth overlapping curves)
     ctx.save()
     ctx.translate(lcx, lcy)
@@ -452,16 +453,16 @@ def render_scene_04_human_vs_ai(ctx: cairo.Context, t_local: float, dur: float, 
     ctx.scale(pulse, pulse)
     for sign in (-1, 1):
         ctx.set_source_rgba(0.95, 0.45, 0.14, 0.18)
-        ctx.arc(sign * 52, -18, 108, 0, math.tau)
+        ctx.arc(sign * 52, -18, 102, 0, math.tau)
         ctx.fill()
         ctx.set_source_rgba(0.98, 0.52, 0.18, 0.88)
         ctx.set_line_width(3.2)
-        ctx.arc(sign * 52, -18, 108, 0, math.tau)
+        ctx.arc(sign * 52, -18, 102, 0, math.tau)
         ctx.stroke()
     # Organic synaptic firing nodes inside cortex
     for i in range(18):
         ang = i * 2.399 + t_local * 0.35
-        rr = 28 + (i % 5) * 20
+        rr = 26 + (i % 5) * 18
         nx = math.cos(ang) * rr * 1.25
         ny = math.sin(ang) * rr * 0.82 - 18
         glow = 0.45 + 0.55 * math.sin(t_local * 3.5 + i)
@@ -470,14 +471,14 @@ def render_scene_04_human_vs_ai(ctx: cairo.Context, t_local: float, dur: float, 
         ctx.fill()
     ctx.restore()
 
-    draw_centered_text(ctx, "HUMAN BRAIN", lcx, 250, 28, (0.98, 0.55, 0.18, 0.98))
+    draw_centered_text(ctx, "HUMAN BRAIN", lcx, 232, 28, (0.98, 0.55, 0.18, 0.98))
     human_stats = [
         ("~86 Billion Neurons", 0.72),
         ("~20 Watts Energy", 0.95),
         ("General Adaptability", 0.90),
     ]
     for idx, (lbl, fill) in enumerate(human_stats):
-        by = 685 + idx * 72
+        by = 708 + idx * 72
         draw_centered_text(ctx, lbl, lcx, by - 10, 20, (0.92, 0.95, 1.0, 0.92), bold=False)
         ctx.set_source_rgba(1.0, 1.0, 1.0, 0.12)
         ctx.rectangle(lcx - 220, by + 6, 440, 16)
@@ -488,37 +489,37 @@ def render_scene_04_human_vs_ai(ctx: cairo.Context, t_local: float, dur: float, 
         ctx.fill()
 
     # RIGHT: Crystalline Silicon Processor & Photonic Bus (Electric Cyan)
-    rcx, rcy = W * 0.74, H * 0.48
+    rcx, rcy = W * 0.74, H * 0.435
     ctx.save()
     ctx.translate(rcx, rcy - 18)
     # Rotating geometric outer ring + processor die
     ctx.set_source_rgba(0.0, 0.88, 1.0, 0.16)
-    ctx.rectangle(-115, -115, 230, 230)
+    ctx.rectangle(-105, -105, 210, 210)
     ctx.fill()
     ctx.set_source_rgba(0.0, 0.90, 1.0, 0.92)
     ctx.set_line_width(3.2)
-    ctx.rectangle(-115, -115, 230, 230)
+    ctx.rectangle(-105, -105, 210, 210)
     ctx.stroke()
     # Inner compute cores grid (4x4 pulsing squares)
     for gx in range(4):
         for gy in range(4):
-            cx_i = -86 + gx * 46
-            cy_i = -86 + gy * 46
+            cx_i = -78 + gx * 42
+            cy_i = -78 + gy * 42
             act = 0.25 + 0.75 * (0.5 + 0.5 * math.sin(t_local * 6.0 + gx * 1.1 + gy * 0.8))
             ctx.set_source_rgba(0.0, 0.92, 1.0, act)
-            ctx.rectangle(cx_i, cy_i, 34, 34)
+            ctx.rectangle(cx_i, cy_i, 30, 30)
             ctx.fill()
     # Radiating photonic bus pins
     for k in range(-3, 4):
-        off = k * 30
+        off = k * 27
         p_anim = (t_local * 2.2 + abs(k) * 0.2) % 1.0
         ctx.set_source_rgba(0.0, 0.90, 1.0, 0.55)
         ctx.set_line_width(2.0)
         for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
-            x0 = dx * 115 + (0 if dx else off)
-            y0 = dy * 115 + (0 if dy else off)
-            x1 = dx * 168 + (0 if dx else off)
-            y1 = dy * 168 + (0 if dy else off)
+            x0 = dx * 105 + (0 if dx else off)
+            y0 = dy * 105 + (0 if dy else off)
+            x1 = dx * 150 + (0 if dx else off)
+            y1 = dy * 150 + (0 if dy else off)
             ctx.move_to(x0, y0)
             ctx.line_to(x1, y1)
             ctx.stroke()
@@ -530,14 +531,14 @@ def render_scene_04_human_vs_ai(ctx: cairo.Context, t_local: float, dur: float, 
             ctx.fill()
     ctx.restore()
 
-    draw_centered_text(ctx, "ARTIFICIAL INTELLIGENCE", rcx, 250, 28, (0.0, 0.90, 1.0, 0.98))
+    draw_centered_text(ctx, "ARTIFICIAL INTELLIGENCE", rcx, 232, 28, (0.0, 0.90, 1.0, 0.98))
     ai_stats = [
         ("Gigahertz Signal Speed", 0.96),
         ("Parallel Data Center Scale", 0.92),
         ("Continuous 24/7 Learning", 0.88),
     ]
     for idx, (lbl, fill) in enumerate(ai_stats):
-        by = 685 + idx * 72
+        by = 708 + idx * 72
         draw_centered_text(ctx, lbl, rcx, by - 10, 20, (0.92, 0.95, 1.0, 0.92), bold=False)
         ctx.set_source_rgba(1.0, 1.0, 1.0, 0.12)
         ctx.rectangle(rcx - 220, by + 6, 440, 16)

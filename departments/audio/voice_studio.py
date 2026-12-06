@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import subprocess
 import sys
 import urllib.request
@@ -89,6 +90,16 @@ def format_ass_time(seconds: float) -> str:
     return f"{hrs:d}:{mins:02d}:{secs:02d}.{cs:02d}"
 
 
+def clean_subtitle_text(raw: str) -> str:
+    """Fix Whisper subword tokenization spacing and domain proper nouns."""
+    txt = re.sub(r"\s+([,.;:!?])", r"\1", raw)
+    txt = re.sub(r"(\d)\s+,\s*(\d)", r"\1,\2", txt)
+    txt = re.sub(r"\s+-\s*", "-", txt)
+    txt = re.sub(r"\bchess and go\b", "chess and Go", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\bintelligent explosion\b", "intelligence explosion", txt, flags=re.IGNORECASE)
+    return re.sub(r"\s{2,}", " ", txt).strip()
+
+
 def generate_subtitles_with_whisper(narration_wav: Path, srt_path: Path, ass_path: Path) -> dict[str, Any]:
     """Run faster-whisper for independent speech verification and frame-accurate subtitles."""
     from faster_whisper import WhisperModel  # type: ignore
@@ -129,7 +140,7 @@ def generate_subtitles_with_whisper(narration_wav: Path, srt_path: Path, ass_pat
                     {
                         "start": buf[0]["start"],
                         "end": buf[-1]["end"],
-                        "text": cur_text,
+                        "text": clean_subtitle_text(cur_text),
                     }
                 )
                 buf = []
@@ -139,7 +150,7 @@ def generate_subtitles_with_whisper(narration_wav: Path, srt_path: Path, ass_pat
             {
                 "start": buf[0]["start"],
                 "end": buf[-1]["end"],
-                "text": " ".join(x["word"] for x in buf),
+                "text": clean_subtitle_text(" ".join(x["word"] for x in buf)),
             }
         )
 
@@ -244,10 +255,10 @@ def main() -> int:
             atempo_filters.append(f"atempo={ratio:.4f}")
 
         # Documentary vocal chain: highpass, gentle presence boost, light compression
+        # (No aggressive silenceremove so soft initial words are never clipped)
         afilter = ",".join(
             atempo_filters
             + [
-                "silenceremove=start_periods=1:start_threshold=-45dB:detection=peak",
                 "highpass=f=75",
                 "equalizer=f=220:t=q:w=1.2:g=-1.5",
                 "equalizer=f=3200:t=q:w=1.4:g=2.2",
