@@ -36,7 +36,12 @@ class RecursiveSelfImprovement(Scene):
     """4.0s animated scientific diagram explaining recursive self-improvement (SHOT-12)."""
 
     def construct(self) -> None:
-        self.camera.background_color = "#060B14"
+        self.camera.background_color = "#0E1A2E"
+
+        # Immediate subtle glowing orbital backdrop so frame 0 has rich cinematic depth (zero dark frames)
+        halo1 = Circle(radius=3.4, color=BLUE_C, stroke_opacity=0.22, stroke_width=2)
+        halo2 = Circle(radius=4.6, color=TEAL_C, stroke_opacity=0.14, stroke_width=1.5)
+        self.add(halo1, halo2)
 
         title = Text(
             "HYPOTHETICAL  ·  RECURSIVE SELF-IMPROVEMENT",
