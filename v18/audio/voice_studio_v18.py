@@ -124,6 +124,9 @@ def generate_subtitles(narration_wav: Path, srt_path: Path, ass_path: Path, prom
     if buf:
         cues.append({"start": buf[0]["start"], "end": buf[-1]["end"], "text": clean_subtitle_text(" ".join(x["word"] for x in buf))})
 
+    # Remove classic Whisper end-of-file silence hallucinations not present in script
+    cues = [c for c in cues if not (c["start"] > 58.8 and c["text"].lower().strip(".! ") in {"thank you", "thank you very much", "thanks for watching"})]
+
     srt_lines = []
     for i, c in enumerate(cues, 1):
         srt_lines.extend([str(i), f"{format_srt_time(c['start'])} --> {format_srt_time(c['end'])}", c["text"], ""])

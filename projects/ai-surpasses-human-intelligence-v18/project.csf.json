@@ -62,7 +62,7 @@
       "transition_out": "cross_dissolve",
       "prosody": {"speed": 0.96, "pause_before_s": 0.25},
       "visual_direction": "Blender 3D Cycles volumetric neural cathedral with real shadows, reflective obsidian floor, animated 2.5D foreground synapse arcs and drifting bokeh.",
-      "narration_text": "Inside vast data centers, artificial neural networks now process oceans of human knowledge at speeds no biological brain can match."
+      "narration_text": "Inside vast data centers, neural networks now process oceans of knowledge faster than any human brain."
     },
     {
       "scene_id": "SCENE-03",
@@ -91,7 +91,7 @@
       "transition_out": "light_wash",
       "prosody": {"speed": 0.95, "pause_before_s": 0.25},
       "visual_direction": "Expressive 2D illustrated human scientist in warm amber profile with animated breathing, eye-blink, and luminous cranial light-tree contrasted against a receding volumetric hyper-scale server hall.",
-      "narration_text": "A human brain runs eighty-six billion neurons on just twenty watts, while silicon clusters trade elegance for relentless, tireless scale."
+      "narration_text": "Our brain runs eighty-six billion neurons on twenty watts, while silicon clusters trade elegance for tireless scale."
     },
     {
       "scene_id": "SCENE-05",
@@ -106,7 +106,7 @@
       "transition_out": "cross_dissolve",
       "prosody": {"speed": 0.94, "pause_before_s": 0.28},
       "visual_direction": "Multi-layer 2.5D atmospheric futuristic megacity over shimmering water reflections, drifting volumetric clouds, autonomous light trails, and a Blender 3D holographic orbital nexus rising in the sky.",
-      "narration_text": "In a hypothetical future, a superintelligent system could rewrite its own architecture—igniting what theorists call an intelligence explosion."
+      "narration_text": "In a hypothetical future, superintelligence could rewrite its own code, sparking an intelligence explosion."
     },
     {
       "scene_id": "SCENE-06",
@@ -135,7 +135,7 @@
       "transition_out": "cross_dissolve",
       "prosody": {"speed": 0.90, "pause_before_s": 0.30},
       "visual_direction": "Blender 3D towering obsidian monolith with a glowing crimson aperture casting volumetric light beams and dramatic shadows over a tiny human silhouette standing in mist.",
-      "narration_text": "Yet if its goals drift even slightly from human values, unchecked capability could become an irreversible global risk."
+      "narration_text": "Yet if its goals drift from human values, unchecked power could become a global risk."
     },
     {
       "scene_id": "SCENE-08",
